@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>منصة خير الكرمة — لمزارعي وتجار ورق العنب الفرنسي</title>
+  <meta name="description" content="المنصة الرقمية المجانية لمزارعي وتجار ورق العنب الفرنسي: بورصة الأسعار اليومية، مزاد القطاف المباشر، سوق الغراس والأراضي والعمال، عيادة الكرمة، ودفتر الفلاح." />
+  <meta name="theme-color" content="#103b27" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="خير الكرمة" />
+  <meta property="og:title" content="منصة خير الكرمة — بورصة ومزادات ورق العنب الفرنسي" />
+  <meta property="og:description" content="تابع أسعار الشراء اليومية من المعتمدين، اعرض محصولك بالمزاد، واستفد من عيادة الكرمة وسوق الغراس مجاناً." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23103b27'/%3E%3Cpath d='M16 4C14 8 10 9 7 9C8 13 6 16 4 18C8 20 10 22 15 24V28H17V24C22 22 24 20 28 18C26 16 24 13 25 9C22 9 18 8 16 4Z' fill='%234ade80'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
@@ -70,6 +79,7 @@
         <button type="button" data-nav="prices" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-emerald-900 hover:bg-emerald-50 transition">الأسعار اليومية</button>
         <button type="button" data-nav="auctions" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-emerald-900 hover:bg-emerald-50 transition">المزادات</button>
         <button type="button" data-nav="market" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-emerald-900 hover:bg-emerald-50 transition">الغراس والخدمات</button>
+        <button type="button" data-nav="clinic" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-emerald-900 hover:bg-emerald-50 transition">عيادة الكرمة</button>
         <button type="button" data-nav="ledger" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-emerald-900 hover:bg-emerald-50 transition">دفتر الفلاح</button>
       </nav>
 
@@ -93,6 +103,7 @@
       <button type="button" data-nav="prices" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-900">الأسعار اليومية</button>
       <button type="button" data-nav="auctions" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-900">المزادات</button>
       <button type="button" data-nav="market" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-900">الغراس والخدمات</button>
+      <button type="button" data-nav="clinic" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-900">عيادة الكرمة</button>
       <button type="button" data-nav="ledger" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-900">دفتر الفلاح</button>
     </div>
   </header>
@@ -194,6 +205,10 @@
             <option value="ممتاز">ممتاز</option>
             <option value="نخب ثاني">نخب ثاني</option>
           </select>
+          <button type="button" id="sharePricesWaBtn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition inline-flex items-center gap-1.5">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <span>مشاركة الأسعار</span>
+          </button>
         </div>
       </div>
 
@@ -274,7 +289,41 @@
       </div>
     </section>
 
-    <!-- Section 4: Farmer Private Accounting Ledger & Weather Advice -->
+    <!-- Section 4: Plant Clinic & Comprehensive French Grape Leaf Encyclopedia -->
+    <section id="sec-clinic" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl md:text-2xl font-extrabold text-emerald-950 flex items-center gap-2">
+            <i data-lucide="stethoscope" class="w-6 h-6 text-emerald-700"></i>
+            <span>عيادة الكرمة والموسوعة الزراعية</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900">دليل ورق العنب الفرنسي</span>
+          </h2>
+          <p class="text-xs text-slate-600 mt-0.5">تشخيص الأمراض والآفات، برنامج المغذيات والتسميد، نصائح القطف والري، والتقويم السنوي</p>
+        </div>
+        <input id="clinicSearchInput" type="text" placeholder="ابحث عن مرض أو مغذي (مثلاً: بياض، حديد، عنكبوت)..." class="px-3.5 py-2 rounded-xl border border-emerald-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 w-full sm:w-72" />
+      </div>
+
+      <!-- Clinic Sub-Tabs -->
+      <div class="flex flex-wrap gap-2" id="clinicTabs">
+        <button type="button" data-clinic-tab="diseases" class="clinic-tab-btn tab-active px-4 py-2.5 rounded-xl text-xs font-bold border border-emerald-200 transition">🩺 تشخيص الأمراض والآفات</button>
+        <button type="button" data-clinic-tab="nutrients" class="clinic-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-emerald-900 hover:bg-emerald-50 border border-emerald-200 transition">🧪 المغذيات وبرنامج التسميد</button>
+        <button type="button" data-clinic-tab="tips" class="clinic-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-emerald-900 hover:bg-emerald-50 border border-emerald-200 transition">🌿 نصائح القطف والري والنمرة الأولى</button>
+        <button type="button" data-clinic-tab="calendar" class="clinic-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-emerald-900 hover:bg-emerald-50 border border-emerald-200 transition">📅 التقويم السنوي للكرمة</button>
+      </div>
+
+      <!-- Safety Alert Banner -->
+      <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-3 text-xs text-amber-950 leading-relaxed">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+        <div>
+          <strong class="font-extrabold">قاعدة ذهبية لمزارعي ورق العنب الفرنسي:</strong> التزم دائماً بـ <strong>فترة الأمان (PHI)</strong> المكتوبة على عبوة أي مبيد قبل القطف لحماية المستهلك وسمعة القرية. أفضل وقت للرش الوقائي أو العلاجي هو <strong>مباشرة بعد انتهاء القطفة</strong> لتأخذ الكرمة 10–14 يوماً قبل القطفة التالية، وتجنّب رش الكبريت عندما تتجاوز الحرارة 30°C حتى لا يحترق الورق.
+        </div>
+      </div>
+
+      <!-- Clinic Dynamic Content Container -->
+      <div id="clinicContent" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Section 5: Farmer Private Accounting Ledger & Weather Advice -->
     <section id="sec-ledger" class="space-y-4">
       <div>
         <h2 class="text-xl md:text-2xl font-extrabold text-emerald-950 flex items-center gap-2">
@@ -298,6 +347,13 @@
                 <input type="radio" name="entryType" value="expense" class="peer sr-only" />
                 <div class="text-center py-2.5 rounded-xl border border-rose-200 font-bold text-sm peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 transition">مصاريف (-)</div>
               </label>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100 space-y-2">
+              <div class="text-[11px] font-extrabold text-emerald-900">حاسبة صفقة سريعة (اختياري):</div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="quickKg" type="number" min="0" placeholder="الكمية (كغ)" class="px-2.5 py-1.5 rounded-lg border border-emerald-200 bg-white text-xs" />
+                <input id="quickUnitPrice" type="number" min="0" placeholder="سعر الكيلو (ل.س)" class="px-2.5 py-1.5 rounded-lg border border-emerald-200 bg-white text-xs" />
+              </div>
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">البيان (مثلاً: بيع 80 كغ أو أجرة عمال)</label>
@@ -331,6 +387,68 @@
 
           <div class="space-y-2 max-h-60 overflow-y-auto pr-1" id="ledgerList">
             <div class="text-center text-slate-400 text-sm py-6">لا توجد عمليات مسجلة بعد. ابدأ بتسجيل أول بيع أو مصروف.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Dunum Feasibility Calculator -->
+    <section id="sec-feasibility" class="space-y-4">
+      <div>
+        <h2 class="text-xl md:text-2xl font-extrabold text-emerald-950 flex items-center gap-2">
+          <i data-lucide="sprout" class="w-6 h-6 text-amber-600"></i>
+          <span>حاسبة جدوى زراعة الدونم (ورق عنب فرنسي)</span>
+        </h2>
+        <p class="text-xs text-slate-600 mt-0.5">قدّر تكلفة تجهيز الأرض والعائد السنوي المتوقع ومدة استرداد رأس المال قبل البدء</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 card-shadow border border-emerald-100 grid sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">عدد الغراس (الدونم ≈ 150–200 غرسة)</label>
+            <input id="fSeedlings" type="number" min="1" value="180" class="feas-input w-full px-3 py-2 rounded-xl border border-emerald-200 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">سعر الغرسة الواحدة (ل.س)</label>
+            <input id="fSeedlingPrice" type="number" min="0" value="15000" class="feas-input w-full px-3 py-2 rounded-xl border border-emerald-200 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">تكلفة العريشة والأسلاك والتنقيط (ل.س)</label>
+            <input id="fSetupCost" type="number" min="0" value="12000000" class="feas-input w-full px-3 py-2 rounded-xl border border-emerald-200 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">مصاريف سنوية (ري + أسمدة + عمال)</label>
+            <input id="fAnnualCost" type="number" min="0" value="4000000" class="feas-input w-full px-3 py-2 rounded-xl border border-emerald-200 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الإنتاج السنوي المتوقع (كغ ورق)</label>
+            <input id="fYieldKg" type="number" min="0" value="900" class="feas-input w-full px-3 py-2 rounded-xl border border-emerald-200 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">متوسط سعر بيع الكيلو (ل.س)</label>
+            <input id="fAvgPrice" type="number" min="0" value="18000" class="feas-input w-full px-3 py-2 rounded-xl border border-emerald-200 text-sm font-bold" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-emerald-950 text-white rounded-2xl p-5 card-shadow flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="text-xs font-bold text-amber-300">النتائج التقديرية (تتحدث تلقائياً)</div>
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/15">
+              <div class="text-xs text-emerald-200">إجمالي تكلفة التأسيس (السنة الأولى)</div>
+              <div id="fResSetup" class="text-xl font-black text-white mt-0.5">0 ل.س</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/15">
+              <div class="text-xs text-emerald-200">إجمالي المبيعات السنوية المتوقعة</div>
+              <div id="fResRevenue" class="text-xl font-black text-emerald-300 mt-0.5">0 ل.س</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-400/20 border border-amber-400/40">
+              <div class="text-xs text-amber-200">صافي الربح السنوي (بعد المصاريف)</div>
+              <div id="fResProfit" class="text-2xl font-black text-amber-300 mt-0.5">0 ل.س</div>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-white/15 flex items-center justify-between text-xs">
+            <span class="text-emerald-200">المدة التقريبية لاسترداد رأس المال:</span>
+            <strong id="fResPayback" class="text-amber-300 text-sm font-black">--</strong>
           </div>
         </div>
       </div>
@@ -387,6 +505,10 @@
             <label class="block text-xs font-bold text-slate-700 mb-1">رقم الواتساب</label>
             <input name="whatsapp" required placeholder="09xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm" />
           </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">صورة ورق العنب (اختياري — تُضغط تلقائياً)</label>
+          <input id="auctionPhotoInput" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:ml-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-emerald-50 file:text-emerald-800 file:font-bold" />
         </div>
         <button type="submit" id="submitAuctionBtn" class="w-full py-3 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-extrabold text-sm transition">
           نشر المزاد الآن
@@ -473,6 +595,10 @@
             <label class="block text-xs font-bold text-slate-700 mb-1">رقم الواتساب</label>
             <input name="whatsapp" required placeholder="09xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm" />
           </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">صورة الإعلان (اختياري — تُضغط تلقائياً)</label>
+          <input id="listingPhotoInput" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:ml-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-emerald-50 file:text-emerald-800 file:font-bold" />
         </div>
         <button type="submit" id="submitListingBtn" class="w-full py-3 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-extrabold text-sm transition">
           نشر الإعلان مجاناً
@@ -622,6 +748,7 @@
       auctions: [],
       listings: [],
       activeCategory: 'all',
+      activeClinicTab: 'diseases',
       ledger: []
     };
 
@@ -631,6 +758,249 @@
       workers: { label: 'عمال القطف', badge: 'bg-sky-100 text-sky-900' },
       transport: { label: 'سيارات النقل', badge: 'bg-purple-100 text-purple-900' }
     };
+
+    const CLINIC_DATA = {
+      diseases: [
+        {
+          title: 'البياض الدقيقي (الرماد)',
+          severity: 'خطورة عالية',
+          severityClass: 'bg-rose-100 text-rose-800',
+          symptoms: 'طبقة بيضاء رمادية تشبه الطحين على وجهي الورقة، تجعّد وتقزّم الورق الطري وتوقفه عن النمو.',
+          cause: 'الرطوبة الدافئة (22–28°C)، الظل الكثيف، وضعف التهوية بين الطرود.',
+          treatment: 'رش وقائي بالكبريت الميكروني (فقط عندما تكون الحرارة أقل من 30°C) أو مبيد فطري جهازي متخصص بعد القطف مباشرة.',
+          safety: 'فترة الأمان: 7–14 يوماً حسب المبيد (الكبريت 3–7 أيام مع الغسل الجيد).'
+        },
+        {
+          title: 'البياض الزغبي (الندوة)',
+          severity: 'خطورة عالية',
+          severityClass: 'bg-rose-100 text-rose-800',
+          symptoms: 'بقع صفراء زيتية شفافة على السطح العلوي للورقة يقابلها زغب أبيض قطني على السطح السفلي.',
+          cause: 'الندى الصباحي الكثيف، الأمطار الربيعية، والري بالرش فوق الأوراق.',
+          treatment: 'تحسين التهوية وإزالة الأوراق السفلية الملامسة للأرض، والرش بمركبات النحاس أو مبيد بياض زغبي متخصص فور ظهور أول بقعة.',
+          safety: 'فترة الأمان: 14–21 يوماً للمركبات النحاسية (يُفضّل رشها قبل موسم القطف).'
+        },
+        {
+          title: 'العنكبوت الأحمر والحَلَم (الإرينوز)',
+          severity: 'شائع صيفاً',
+          severityClass: 'bg-amber-100 text-amber-900',
+          symptoms: 'اصفرار نقطي دقيق على الورقة أو انتفاخات (تورّمات) بارزة للأعلى مع خيوط عنكبوتية دقيقة أسفلها في الحر الجاف.',
+          cause: 'ارتفاع الحرارة، الجفاف، وتراكم الغبار على أوراق الكرمة.',
+          treatment: 'غسل الأوراق برذاذ ماء نظيف صباحاً لتقليل الغبار، واستخدام مبيد عناكب متخصص (مثل أبامكتين أو مبيد حلم آمن) بعد القطف.',
+          safety: 'فترة الأمان: 7–14 يوماً حسب نوع المبيد.'
+        },
+        {
+          title: 'نقص الحديد (الاصفرار بين العروق)',
+          severity: 'مشكلة غذائية',
+          severityClass: 'bg-sky-100 text-sky-900',
+          symptoms: 'اصفرار الأوراق الحديثة في قمة الطرود مع بقاء العروق خضراء واضحة، وقد يتحول الورق للأبيض الشاحب.',
+          cause: 'التربة الكلسية القلوية التي تمنع الجذور من امتصاص الحديد، أو كثرة الري الزائد.',
+          treatment: 'إضافة شيلات الحديد (EDDHA 6%) مع مياه الري (وليس رشاً فقط) مع تقليل الإفراط بالري وإضافة هيوميك أسيد.',
+          safety: 'آمن تماماً — فترة الأمان: 0 يوم.'
+        },
+        {
+          title: 'المَنّ والتربس ونطاطات الأوراق',
+          severity: 'آفة حشرية',
+          severityClass: 'bg-amber-100 text-amber-900',
+          symptoms: 'التفاف وتجعّد القمم النامية الطرية، وجود مادة عسلية لزجة أو بقع فضية دقيقة تشوّه الورقة.',
+          cause: 'الإفراط في التسميد الآزوتي الذي يجعل النموات غضة جداً وجاذبة للحشرات.',
+          treatment: 'الرش بزيت النيم أو الصابون الزراعي البوتاسي للوقاية الآمنة، أو مبيد حشري سريع التحلل عند الإصابة الشديدة بعد القطف.',
+          safety: 'زيت النيم والصابون الزراعي: 0–1 يوم | المبيدات الحشرية: 3–7 أيام.'
+        },
+        {
+          title: 'لفحة الشمس واحتراق الحواف',
+          severity: 'إجهاد مناخي',
+          severityClass: 'bg-purple-100 text-purple-900',
+          symptoms: 'جفاف واحتراق حواف الورقة باللون البني، أو بقع بنية باهتة على الأوراق المعرضة للشمس المباشرة.',
+          cause: 'العطش المفاجئ، الري وقت الظهيرة، تركيز عالٍ من الأسمدة، أو الرش الورقي في الحر.',
+          treatment: 'الري المنتظم صباحاً أو مساءً فقط، ورش الأحماض الأمينية والطحالب البحرية مساءً لتخفيف الإجهاد الحراري.',
+          safety: 'الأحماض الأمينية والطحالب آمنة تماماً — فترة الأمان: 0 يوم.'
+        }
+      ],
+      nutrients: [
+        {
+          title: 'الآزوت / النيتروجين (N)',
+          tag: 'محرك النمو الورقي',
+          tagClass: 'bg-emerald-100 text-emerald-900',
+          role: 'العنصر الأساسي لتسريع نمو طرود جديدة وإنتاج أوراق كبيرة وطرية بعد كل قطفة.',
+          timing: 'يُعطى على دفعات صغيرة متكررة بعد كل قطفة (مثل سماد متوازن 20-20-20 أو نترات/يوريا بكمية مدروسة مع الري).',
+          warning: 'الإفراط فيه يجعل الورق رقيقاً جداً وسريع التمزق، ويزيد إصابة الكرمة بالمنّ والبياض الدقيقي.'
+        },
+        {
+          title: 'البوتاسيوم (K)',
+          tag: 'مرونة ومتانة الورقة',
+          tagClass: 'bg-amber-100 text-amber-900',
+          role: 'يمنح الورقة مرونة عالية فلا تتمزق أثناء القطف أو اللف، ويزيد تحمل الكرمة للحر والعطش.',
+          timing: 'يُضاف بشكل متوازن طوال الصيف (سلفات البوتاسيوم مع الري) ويُزاد في أواخر الصيف والخريف لتقوية الخشب.',
+          warning: 'نقصه يظهر على شكل احتراق واصفرار في حواف الأوراق القديمة.'
+        },
+        {
+          title: 'الكالسيوم (Ca) والبورون (B)',
+          tag: 'نضارة طويلة بعد القطف',
+          tagClass: 'bg-sky-100 text-sky-900',
+          role: 'يقوي جدران خلايا الورقة مما يحافظ على نضارتها بعد القطف ويؤخر ذبولها حتى تصل للمشتري.',
+          timing: 'نترات الكالسيوم مع الري مرة كل 3 أسابيع (بشكل منفصل عن الفوسفور والكبريتات حتى لا يترسب).',
+          warning: 'لا تخلط الكالسيوم أبداً مع الأسمدة الفوسفورية أو الكبريتية في نفس البرميل.'
+        },
+        {
+          title: 'الحديد (Fe) والمغنيسيوم (Mg) والزنك (Zn)',
+          tag: 'سر اللون الأخضر اللامع',
+          tagClass: 'bg-emerald-100 text-emerald-900',
+          role: 'العناصر المسؤولة عن الكلوروفيل واللون الأخضر الفاتح الزاهي الذي يطلبه التجار والمعتمدون.',
+          timing: 'شيلات الحديد EDDHA سقاية في الربيع وبداية الصيف، وسلفات المغنيسيوم وعناصر صغرى مخلبية كل 20 يوماً.',
+          warning: 'نقص المغنيسيوم يظهر كاصفرار بين عروق الأوراق السفلية الكبيرة، بينما نقص الحديد يظهر في الأوراق العلوية الحديثة.'
+        },
+        {
+          title: 'الأحماض الأمينية والطحالب البحرية',
+          tag: 'منشط طبيعي آمن 100%',
+          tagClass: 'bg-teal-100 text-teal-900',
+          role: 'تنشّط تجديد الأوراق بسرعة بعد كل قطفة، وترفع مقاومة الكرمة لموجات الحر، وتعطي الورقة نعومة ممتازة.',
+          timing: 'رش ورقي مساءً بعد كل قطفة بـ 24 ساعة، مع ميزة رائعة أن فترة أمانها صفر (طبيعية 100%).',
+          warning: 'لا تُخلط مع مركبات النحاس أو الكبريت، وتُرش دائماً عند الغروب.'
+        },
+        {
+          title: 'السماد العضوي المتخمر + الهيوميك أسيد',
+          tag: 'أساس التربة الخصبة',
+          tagClass: 'bg-amber-100 text-amber-900',
+          role: 'السماد البلدي المتخمر شتاءً + الفوسفور يبني جذوراً قوية، والهيوميك صيفاً يفتح التربة لامتصاص كل المغذيات.',
+          timing: 'السماد البلدي المتخمر وسوبر فوسفات في كانون الأول/الثاني، والهيوميك أسيد سقاية مرة شهرياً خلال الموسم.',
+          warning: 'تجنّب السماد البلدي غير المتخمر لأنه يحرق الجذور ويجلب الأعشاب الضارة والديدان.'
+        }
+      ],
+      tips: [
+        {
+          title: 'التوقيت الذهبي للقطف',
+          icon: 'sunrise',
+          points: [
+            'اقطف دائماً في الصباح الباكر (من 6 إلى 9 صباحاً) بعد جفاف الندى وقبل اشتداد الشمس.',
+            'القطف وقت الظهيرة يجعل الورقة تذبل بسرعة ويفقدها وزنها ونضارتها.',
+            'اختر الأوراق رقم 4 إلى 7 من طرف الطرد: فهي الأطرى والألمع والأعلى سعراً (نمرة أولى).'
+          ]
+        },
+        {
+          title: 'طريقة القطف والتوضيب (لأعلى سعر)',
+          icon: 'award',
+          points: [
+            'اترك جزءاً صغيراً من العنق (الذيل) مع الورقة دون شدّ عنيف حتى لا يتمزق النصل.',
+            'صفّ الأوراق فوق بعضها بلطف في ربطات متناسقة الحجم (ناعم وحده، ووسط وحده) ولا تخلط الخشن مع الناعم.',
+            'لا تكبس الصناديق بقوة واحفظها في الظل مغطاة بقماش رطب خفيف حتى وقت التسليم للمعتمد.'
+          ]
+        },
+        {
+          title: 'قواعد الري الصحيحة للعنب الفرنسي',
+          icon: 'droplets',
+          points: [
+            'الانتظام في الري بالتنقيط هو سر الورق الطري؛ العطش الطويل يخشّن الورق ويجعل عروقه قاسية.',
+            'اروِ في الصباح الباكر أو المساء، وتجنّب الري وقت الذروة الحرارية.',
+            'تجنّب بلل الأوراق بالماء مساءً لأن الرطوبة الليلية على الورق تُشعل البياض الزغبي.'
+          ]
+        },
+        {
+          title: 'إدارة العريشة والطرود لإنتاج مضاعف',
+          icon: 'scissors',
+          points: [
+            'أزل السرطانات الضعيفة والأوراق السفلية الملامسة للتراب لتنشيط التهوية ومنع الأمراض.',
+            'في الكرم المخصص للورق الفرنسي فقط، يمكنك تخفيف العناقيد الصغيرة لتوجيه كامل غذاء الشجرة نحو إنتاج الورق الطري.',
+            'اترك دائماً 3–4 أوراق على قمة كل طرد دون قطفها حتى تستمر الشجرة بالتنفس والنمو السريع.'
+          ]
+        }
+      ],
+      calendar: [
+        {
+          season: 'الشتاء (كانون 1 – شباط)',
+          badge: 'bg-sky-100 text-sky-900',
+          tasks: [
+            'التقليم الشتوي وتنظيف الكرم من البقايا والأغصان المصابة وحرقها بعيداً.',
+            'إضافة السماد العضوي البلدي المتخمر + السوبر فوسفات + سلفات البوتاسيوم حول الجذور.',
+            'الرش الشتوي الوقائي بالزيت المعدني وأوكسي كلوريد النحاس للقضاء على البيوض والفطريات الساكنة.'
+          ]
+        },
+        {
+          season: 'الربيع (آذار – أيار)',
+          badge: 'bg-emerald-100 text-emerald-900',
+          tasks: [
+            'مع تفتح العيون وبداية الطرود: رشة وقائية مبكرة ضد البياض قبل بدء القطف.',
+            'تفعيل شبكة التنقيط وإضافة دفعة هيوميك أسيد + شيلات حديد + سماد متوازن.',
+            'بداية القطفات الأولى (تكون عادةً الأعلى سعراً في الموسم) مع إزالة الأعشاب الضارة.'
+          ]
+        },
+        {
+          season: 'الصيف (حزيران – آب)',
+          badge: 'bg-amber-100 text-amber-900',
+          tasks: [
+            'ذروة موسم القطف: قطفة كل 10 إلى 14 يوماً مع الحفاظ على القمم النامية.',
+            'تسميد متوازن بعد كل قطفة + رش أحماض أمينية وطحالب بحرية مساءً لتسريع التوريق.',
+            'مراقبة يومية للعنكبوت الأحمر والبياض الدقيقي والالتزام الصارم بفترة الأمان.'
+          ]
+        },
+        {
+          season: 'الخريف (أيلول – تشرين 2)',
+          badge: 'bg-orange-100 text-orange-900',
+          tasks: [
+            'إيقاف التسميد الآزوتي وتخفيف الري تدريجياً لمساعدة الطرود على التخشّب.',
+            'دفعة بوتاسيوم وفوسفور أخيرة لتخزين الغذاء في الجذور والبراعم للموسم القادم.',
+            'صيانة أعمدة وأسلاك العريشة وشبكات التنقيط وتجهيز حجز الغراس الجديدة.'
+          ]
+        }
+      ]
+    };
+
+    // Client-side image compression (~60KB JPEG) + Supabase Storage upload
+    async function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('read error'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('image error'));
+          img.onload = () => {
+            const maxDim = 900;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            canvas.toBlob(
+              (blob) => {
+                if (!blob) return reject(new Error('blob error'));
+                resolve({ blob, dataUrl: canvas.toDataURL('image/jpeg', 0.72) });
+              },
+              'image/jpeg',
+              0.72
+            );
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadPhotoIfSelected(inputEl, folder) {
+      if (!inputEl || !inputEl.files || !inputEl.files[0]) return null;
+      const { blob, dataUrl } = await compressImageFile(inputEl.files[0]);
+      if (!state.liveMode) return dataUrl;
+      const fileName = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const headers = {
+        'apikey': SUPABASE_KEY,
+        'Content-Type': 'image/jpeg',
+        'x-upsert': 'true',
+        ...(state.adminToken ? { 'Authorization': 'Bearer ' + state.adminToken } : (SUPABASE_KEY.startsWith('eyJ') ? { 'Authorization': 'Bearer ' + SUPABASE_KEY } : {}))
+      };
+      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/khair-images/${fileName}`, {
+        method: 'POST',
+        headers,
+        body: blob
+      });
+      if (!res.ok) {
+        throw new Error('storage_not_ready');
+      }
+      return `${SUPABASE_URL}/storage/v1/object/public/khair-images/${fileName}`;
+    }
 
     function escapeHtml(str) {
       return String(str ?? '')
@@ -815,6 +1185,7 @@
         return `
           <article class="bg-white rounded-2xl p-5 card-shadow border border-emerald-100 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
+              ${item.image_url ? `<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title)}" class="w-full h-40 object-cover rounded-xl border border-emerald-100 mb-2" loading="lazy" />` : ''}
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800">● مباشر</span>
                 <span class="text-xs font-bold text-slate-500">${escapeHtml(item.grade)}</span>
@@ -840,9 +1211,10 @@
               <button type="button" data-bid-id="${escapeHtml(item.id)}" class="bid-open-btn flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-xs transition">
                 زايد الآن
               </button>
-              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs transition">
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs transition">
                 واتساب
               </a>
+              <button type="button" data-share-auction="${escapeHtml(item.id)}" class="share-auction-btn px-2.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition" title="مشاركة المزاد">مشاركة</button>
               ${state.isAdmin ? `<button type="button" data-del-auction="${escapeHtml(item.id)}" class="admin-del-auction px-3 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs transition">حذف</button>` : ''}
             </div>
           </article>`;
@@ -860,6 +1232,16 @@
           document.getElementById('bidAuctionSummary').textContent =
             `${auction.title} (${formatNum(auction.quantity_kg)} كغ) — يجب أن تكون المزايدة أعلى من ${formatNum(minPrice - 100)} ل.س`;
           openModal('bidModal');
+        });
+      });
+
+      grid.querySelectorAll('.share-auction-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.auctions.find(a => String(a.id) === String(btn.dataset.shareAuction));
+          if (!item) return;
+          const best = Math.max(Number(item.current_bid) || 0, Number(item.starting_price) || 0);
+          const msg = `🌿 مزاد جديد على منصة خير الكرمة:\n${item.title}\nالكمية: ${formatNum(item.quantity_kg)} كغ (${item.grade})\nالسعر الحالي: ${formatNum(best)} ل.س/كغ\nللمزايدة: ${window.location.href}`;
+          window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
         });
       });
 
@@ -894,6 +1276,7 @@
         return `
           <article class="bg-white rounded-2xl p-5 card-shadow border border-emerald-100 flex flex-col justify-between space-y-3">
             <div class="space-y-2">
+              ${item.image_url ? `<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title)}" class="w-full h-36 object-cover rounded-xl border border-emerald-100 mb-2" loading="lazy" />` : ''}
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${meta.badge}">${meta.label}</span>
                 <span class="text-xs text-slate-500 font-semibold">${escapeHtml(item.location || 'القرية')}</span>
@@ -985,6 +1368,91 @@
         localStorage.setItem('khair_alkarma_ledger', JSON.stringify(state.ledger));
       } catch {
         // ignore storage errors
+      }
+    }
+
+    function renderClinic() {
+      const container = document.getElementById('clinicContent');
+      const query = (document.getElementById('clinicSearchInput').value || '').trim().toLowerCase();
+      const tab = state.activeClinicTab;
+
+      if (tab === 'diseases') {
+        const items = CLINIC_DATA.diseases.filter(d =>
+          !query || [d.title, d.symptoms, d.cause, d.treatment].join(' ').toLowerCase().includes(query)
+        );
+        if (!items.length) {
+          container.innerHTML = '<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 border border-emerald-100">لا توجد نتائج مطابقة في الأمراض والآفات.</div>';
+          return;
+        }
+        container.innerHTML = items.map(d => `
+          <article class="bg-white rounded-2xl p-5 card-shadow border border-emerald-100 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-extrabold text-base text-emerald-950">${escapeHtml(d.title)}</h3>
+                <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${d.severityClass}">${escapeHtml(d.severity)}</span>
+              </div>
+              <div class="text-xs text-slate-700 leading-relaxed"><strong class="text-emerald-900">الأعراض:</strong> ${escapeHtml(d.symptoms)}</div>
+              <div class="text-xs text-slate-600 leading-relaxed"><strong class="text-emerald-900">السبب:</strong> ${escapeHtml(d.cause)}</div>
+              <div class="text-xs text-emerald-950 bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-100 leading-relaxed">
+                <strong>العلاج والوقاية:</strong> ${escapeHtml(d.treatment)}
+              </div>
+            </div>
+            <div class="text-[11px] font-bold text-amber-900 bg-amber-50 px-3 py-2 rounded-xl border border-amber-200/70">
+              ⏱️ ${escapeHtml(d.safety)}
+            </div>
+          </article>
+        `).join('');
+      } else if (tab === 'nutrients') {
+        const items = CLINIC_DATA.nutrients.filter(n =>
+          !query || [n.title, n.tag, n.role, n.timing, n.warning].join(' ').toLowerCase().includes(query)
+        );
+        if (!items.length) {
+          container.innerHTML = '<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 border border-emerald-100">لا توجد نتائج مطابقة في المغذيات.</div>';
+          return;
+        }
+        container.innerHTML = items.map(n => `
+          <article class="bg-white rounded-2xl p-5 card-shadow border border-emerald-100 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-extrabold text-base text-emerald-950">${escapeHtml(n.title)}</h3>
+                <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${n.tagClass}">${escapeHtml(n.tag)}</span>
+              </div>
+              <div class="text-xs text-slate-700 leading-relaxed"><strong class="text-emerald-900">الفائدة للورق:</strong> ${escapeHtml(n.role)}</div>
+              <div class="text-xs text-slate-600 leading-relaxed"><strong class="text-emerald-900">متى وكيف يُضاف:</strong> ${escapeHtml(n.timing)}</div>
+            </div>
+            <div class="text-[11px] font-semibold text-rose-900 bg-rose-50/70 px-3 py-2 rounded-xl border border-rose-100">
+              ⚠️ ${escapeHtml(n.warning)}
+            </div>
+          </article>
+        `).join('');
+      } else if (tab === 'tips') {
+        const items = CLINIC_DATA.tips.filter(t =>
+          !query || [t.title, ...t.points].join(' ').toLowerCase().includes(query)
+        );
+        container.innerHTML = items.map(t => `
+          <article class="bg-white rounded-2xl p-5 card-shadow border border-emerald-100 space-y-3">
+            <h3 class="font-extrabold text-base text-emerald-950 flex items-center gap-2">
+              <i data-lucide="${escapeHtml(t.icon)}" class="w-5 h-5 text-emerald-700"></i>
+              <span>${escapeHtml(t.title)}</span>
+            </h3>
+            <ul class="space-y-2 text-xs text-slate-700 leading-relaxed list-disc pr-4">
+              ${t.points.map(pt => `<li>${escapeHtml(pt)}</li>`).join('')}
+            </ul>
+          </article>
+        `).join('');
+        if (window.lucide) window.lucide.createIcons();
+      } else {
+        const items = CLINIC_DATA.calendar.filter(c =>
+          !query || [c.season, ...c.tasks].join(' ').toLowerCase().includes(query)
+        );
+        container.innerHTML = items.map(c => `
+          <article class="bg-white rounded-2xl p-5 card-shadow border border-emerald-100 space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold ${c.badge}">${escapeHtml(c.season)}</span>
+            <ul class="space-y-2 text-xs text-slate-700 leading-relaxed list-disc pr-4">
+              ${c.tasks.map(task => `<li>${escapeHtml(task)}</li>`).join('')}
+            </ul>
+          </article>
+        `).join('');
       }
     }
 
@@ -1158,6 +1626,14 @@
           whatsapp: fd.get('whatsapp').trim()
         };
         try {
+          const photoInput = document.getElementById('auctionPhotoInput');
+          if (photoInput && photoInput.files && photoInput.files[0]) {
+            try {
+              payload.image_url = await uploadPhotoIfSelected(photoInput, 'auctions');
+            } catch {
+              showToast('تم نشر المزاد بدون صورة (فعّل مخزن الصور في Supabase أولاً)', 'error');
+            }
+          }
           if (state.liveMode) {
             await sbFetch('auctions', {
               method: 'POST',
@@ -1251,6 +1727,14 @@
           whatsapp: fd.get('whatsapp').trim()
         };
         try {
+          const photoInput = document.getElementById('listingPhotoInput');
+          if (photoInput && photoInput.files && photoInput.files[0]) {
+            try {
+              payload.image_url = await uploadPhotoIfSelected(photoInput, 'listings');
+            } catch {
+              showToast('تم نشر الإعلان بدون صورة (فعّل مخزن الصور في Supabase أولاً)', 'error');
+            }
+          }
           if (state.liveMode) {
             await sbFetch('market_listings', {
               method: 'POST',
@@ -1418,7 +1902,71 @@
         }
       });
 
+      // Share Daily Prices on WhatsApp
+      document.getElementById('sharePricesWaBtn').addEventListener('click', () => {
+        if (!state.prices.length) {
+          return showToast('لا توجد أسعار مسجلة للمشاركة حالياً', 'error');
+        }
+        const lines = state.prices.map(p => `• ${p.agent_name} (${p.grade}): ${formatNum(p.price_syp)} ل.س/كغ [${p.trend}]`).join('\n');
+        const msg = `🌿 بورصة أسعار ورق العنب الفرنسي اليوم — منصة خير الكرمة:\n${lines}\n\nتابع التحديث المباشر والمزادات:\n${window.location.href}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+
+      // Quick Deal Calculator inside Farmer Ledger
+      function syncQuickDeal() {
+        const kg = Number(document.getElementById('quickKg').value) || 0;
+        const unit = Number(document.getElementById('quickUnitPrice').value) || 0;
+        if (kg > 0 && unit > 0) {
+          document.getElementById('ledgerAmount').value = Math.round(kg * unit);
+          document.getElementById('ledgerNote').value = `بيع ${kg} كغ × ${formatNum(unit)} ل.س`;
+        }
+      }
+      document.getElementById('quickKg').addEventListener('input', syncQuickDeal);
+      document.getElementById('quickUnitPrice').addEventListener('input', syncQuickDeal);
+
+      // Dunum Feasibility Calculator
+      function calcFeasibility() {
+        const seedlings = Number(document.getElementById('fSeedlings').value) || 0;
+        const seedlingPrice = Number(document.getElementById('fSeedlingPrice').value) || 0;
+        const setupExtra = Number(document.getElementById('fSetupCost').value) || 0;
+        const annualCost = Number(document.getElementById('fAnnualCost').value) || 0;
+        const yieldKg = Number(document.getElementById('fYieldKg').value) || 0;
+        const avgPrice = Number(document.getElementById('fAvgPrice').value) || 0;
+
+        const totalSetup = (seedlings * seedlingPrice) + setupExtra;
+        const revenue = yieldKg * avgPrice;
+        const netProfit = revenue - annualCost;
+
+        document.getElementById('fResSetup').textContent = `${formatNum(totalSetup)} ل.س`;
+        document.getElementById('fResRevenue').textContent = `${formatNum(revenue)} ل.س`;
+        document.getElementById('fResProfit').textContent = `${formatNum(netProfit)} ل.س`;
+        if (netProfit <= 0) {
+          document.getElementById('fResPayback').textContent = 'المصاريف أعلى من العائد';
+        } else {
+          const years = (totalSetup / netProfit);
+          document.getElementById('fResPayback').textContent = `${years.toFixed(1)} سنة (بعد بدء الإنتاج)`;
+        }
+      }
+      document.querySelectorAll('.feas-input').forEach(inp => inp.addEventListener('input', calcFeasibility));
+      calcFeasibility();
+
+      // Clinic Tabs & Search
+      document.querySelectorAll('.clinic-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeClinicTab = btn.dataset.clinicTab;
+          document.querySelectorAll('.clinic-tab-btn').forEach(b => {
+            b.classList.remove('tab-active');
+            b.classList.add('bg-white', 'text-emerald-900');
+          });
+          btn.classList.add('tab-active');
+          btn.classList.remove('bg-white', 'text-emerald-900');
+          renderClinic();
+        });
+      });
+      document.getElementById('clinicSearchInput').addEventListener('input', renderClinic);
+
       restoreAdminSession();
+      renderClinic();
       loadLedger();
       loadAllData().then(() => updateAdminUI());
       loadWeather();
