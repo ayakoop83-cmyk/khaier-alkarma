@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="منصة خير الكرمة لمزارعي وتجار ورق العنب الفرنسي: أسعار يومية ومزادات وسوق خدمات وعيادة زراعية." />
   <title>منصة خير الكرمة — لمزارعي وتجار ورق العنب الفرنسي</title>
   <meta name="description" content="المنصة الرقمية المجانية لمزارعي وتجار ورق العنب الفرنسي: بورصة الأسعار اليومية، مزاد القطاف المباشر، سوق الغراس والأراضي والعمال، عيادة الكرمة، ودفتر الفلاح." />
   <meta name="theme-color" content="#103b27" />
@@ -462,7 +463,7 @@
   <footer class="bg-emerald-950 text-emerald-100 mt-10">
     <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
       <div class="font-bold text-sm text-white">منصة خير الكرمة — لخدمة مزارعي ورق العنب الفرنسي</div>
-      <div class="text-emerald-300">النسخة الأولى التجريبية • تعمل بقاعدة بيانات حية ومجانية 100%</div>
+      <div class="text-emerald-300">الإصدار v7 • يتطلب اتصال قاعدة البيانات للنشر والمزايدة</div>
     </div>
   </footer>
 
@@ -717,10 +718,18 @@
         ...authHeader,
         ...(options.headers || {})
       };
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/${endpoint}`, {
-        ...options,
-        headers
-      });
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+      let res;
+      try {
+        res = await fetch(`${SUPABASE_URL}/rest/v1/${endpoint}`, {
+          ...options,
+          headers,
+          signal: options.signal || controller.signal
+        });
+      } finally {
+        clearTimeout(timeoutId);
+      }
       if (!res.ok) {
         const errText = await res.text().catch(() => '');
         const err = new Error(errText || `HTTP ${res.status}`);
@@ -728,8 +737,16 @@
         throw err;
       }
       if (res.status === 204) return null;
-      const rawText = await res.text().catch(() => '');
-      return rawText ? JSON.parse(rawText) : null;
+      const rawText = (await res.text().catch(() => '')).trim();
+      if (!rawText) return null;
+      try { return JSON.parse(rawText); } catch { return null; }
+    }
+
+    // لا نسمح بعمليات كتابة محلية تبدو للمستخدم وكأنها نُشرت للعامة.
+    function requireLiveDatabase(actionLabel = 'هذه العملية') {
+      if (state.liveMode) return true;
+      showToast(`تعذر تنفيذ ${actionLabel}: قاعدة البيانات غير متصلة حالياً. لم يتم حفظ أي بيانات. حاول بعد عودة الاتصال.`, 'error');
+      return false;
     }
 
     const DEFAULT_PREVIEW_DATA = {
@@ -1336,11 +1353,11 @@
         setDbStatus('live', 'متصل بقاعدة البيانات');
       } catch {
         state.liveMode = false;
-        const local = loadLocalPreviewData();
-        state.prices = local.prices;
-        state.auctions = local.auctions;
-        state.listings = local.listings;
-        setDbStatus('preview', 'وضع المعاينة التفاعلية');
+        // بيانات عرض توضيحية فقط؛ لا تُعامل كبيانات منشورة ولا تُقبل معها عمليات كتابة.
+        state.prices = DEFAULT_PREVIEW_DATA.prices;
+        state.auctions = DEFAULT_PREVIEW_DATA.auctions;
+        state.listings = DEFAULT_PREVIEW_DATA.listings;
+        setDbStatus('preview', 'غير متصل — بيانات تجريبية للعرض فقط');
       }
       renderPrices();
       renderAuctions();
@@ -1545,6 +1562,7 @@
 
     async function deleteRecord(table, id, stateKey) {
       try {
+        if (!requireLiveDatabase('الحذف')) return;
         if (state.liveMode) {
           await sbFetch(`${table}?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
           await loadAllData();
@@ -1649,6 +1667,7 @@
           whatsapp: fd.get('whatsapp').trim()
         };
         try {
+          if (!requireLiveDatabase('نشر المزاد')) throw new Error('DATABASE_OFFLINE');
           const photoInput = document.getElementById('auctionPhotoInput');
           if (photoInput && photoInput.files && photoInput.files[0]) {
             try {
@@ -1663,23 +1682,16 @@
               headers: { 'Prefer': 'return=minimal' },
               body: JSON.stringify(payload)
             });
-            await loadAllData();
+            await loadAllData().catch(() => {});
           } else {
-            state.auctions.unshift({
-              id: 'local-' + Date.now(),
-              ...payload,
-              current_bid: 0,
-              highest_bidder: null,
-              status: 'active'
-            });
-            saveLocalPreviewData();
-            renderAuctions();
+            throw new Error('DATABASE_OFFLINE');
           }
           e.target.reset();
           closeModal('auctionModal');
           showToast('تم نشر مزادك بنجاح!');
-        } catch {
-          showToast('تعذر النشر المباشر، يرجى المحاولة مرة أخرى', 'error');
+        } catch (err) {
+          const code = err && err.status ? ` (رمز ${err.status})` : '';
+          showToast('تعذر النشر المباشر' + code + '، يرجى المحاولة مرة أخرى', 'error');
         } finally {
           submitBtn.disabled = false;
           submitBtn.textContent = 'نشر المزاد الآن';
@@ -1701,6 +1713,7 @@
         const auctionId = fd.get('auction_id');
         const bidderName = fd.get('bidder_name').trim();
         try {
+          if (!requireLiveDatabase('تسجيل المزايدة')) throw new Error('DATABASE_OFFLINE');
           if (state.liveMode) {
             await sbFetch('auction_bids', {
               method: 'POST',
@@ -1712,15 +1725,9 @@
                 bid_amount: bidAmount
               })
             });
-            await loadAllData();
+            await loadAllData().catch(() => {});
           } else {
-            const target = state.auctions.find(a => String(a.id) === String(auctionId));
-            if (target) {
-              target.current_bid = bidAmount;
-              target.highest_bidder = bidderName;
-            }
-            saveLocalPreviewData();
-            renderAuctions();
+            throw new Error('DATABASE_OFFLINE');
           }
           e.target.reset();
           closeModal('bidModal');
@@ -1750,6 +1757,7 @@
           whatsapp: fd.get('whatsapp').trim()
         };
         try {
+          if (!requireLiveDatabase('نشر الإعلان')) throw new Error('DATABASE_OFFLINE');
           const photoInput = document.getElementById('listingPhotoInput');
           if (photoInput && photoInput.files && photoInput.files[0]) {
             try {
@@ -1764,17 +1772,16 @@
               headers: { 'Prefer': 'return=minimal' },
               body: JSON.stringify(payload)
             });
-            await loadAllData();
+            await loadAllData().catch(() => {});
           } else {
-            state.listings.unshift({ id: 'local-' + Date.now(), ...payload });
-            saveLocalPreviewData();
-            renderListings();
+            throw new Error('DATABASE_OFFLINE');
           }
           e.target.reset();
           closeModal('listingModal');
           showToast('تم نشر إعلانك بنجاح!');
-        } catch {
-          showToast('تعذر نشر الإعلان، حاول مرة أخرى', 'error');
+        } catch (err) {
+          const code = err && err.status ? ` (رمز ${err.status})` : '';
+          showToast('تعذر نشر الإعلان' + code + '، حاول مرة أخرى', 'error');
         } finally {
           submitBtn.disabled = false;
           submitBtn.textContent = 'نشر الإعلان مجاناً';
@@ -1829,11 +1836,7 @@
       });
 
       document.getElementById('demoAdminLoginBtn').addEventListener('click', () => {
-        state.isAdmin = true;
-        state.adminToken = null;
-        closeModal('adminLoginModal');
-        updateAdminUI();
-        showToast('تم تفعيل لوحة المشرف في وضع المعاينة');
+        showToast('وضع المعاينة للقراءة فقط. سجّل الدخول بحساب مشرف حقيقي بعد اتصال قاعدة البيانات.', 'error');
       });
 
       document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
@@ -1890,6 +1893,7 @@
           updated_at: new Date().toISOString()
         };
         try {
+          if (!requireLiveDatabase('حفظ السعر')) throw new Error('DATABASE_OFFLINE');
           if (state.liveMode) {
             if (editId) {
               await sbFetch(`daily_prices?id=eq.${encodeURIComponent(editId)}`, {
@@ -1904,7 +1908,7 @@
                 body: JSON.stringify(payload)
               });
             }
-            await loadAllData();
+            await loadAllData().catch(() => {});
           } else {
             if (editId) {
               const idx = state.prices.findIndex(p => String(p.id) === String(editId));
@@ -1917,8 +1921,19 @@
           }
           closeModal('adminPriceModal');
           showToast(editId ? 'تم تحديث السعر بنجاح' : 'تمت إضافة المعتمد والسعر بنجاح');
-        } catch {
-          showToast('تعذر الحفظ — تأكد من تسجيل الدخول كمشرف وتشغيل كود صلاحيات المشرف في Supabase', 'error');
+        } catch (err) {
+          if (err && err.status === 401) {
+            state.isAdmin = false;
+            state.adminToken = null;
+            try { sessionStorage.removeItem('khair_alkarma_admin_token'); } catch {}
+            updateAdminUI();
+            closeModal('adminPriceModal');
+            showToast('انتهت جلسة المشرف (مرّت ساعة) — يرجى تسجيل الدخول من جديد ثم الحفظ', 'error');
+            openModal('adminLoginModal');
+          } else {
+            const code = err && err.status ? ` (رمز ${err.status})` : '';
+            showToast('تعذر الحفظ' + code + ' — تأكد من تسجيل الدخول كمشرف وتشغيل صلاحيات المشرف في Supabase', 'error');
+          }
         } finally {
           btn.disabled = false;
           btn.textContent = 'حفظ السعر';
