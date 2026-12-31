@@ -723,10 +723,13 @@
       });
       if (!res.ok) {
         const errText = await res.text().catch(() => '');
-        throw new Error(errText || `HTTP ${res.status}`);
+        const err = new Error(errText || `HTTP ${res.status}`);
+        err.status = res.status;
+        throw err;
       }
       if (res.status === 204) return null;
-      return res.json();
+      const rawText = await res.text().catch(() => '');
+      return rawText ? JSON.parse(rawText) : null;
     }
 
     const DEFAULT_PREVIEW_DATA = {
@@ -1553,8 +1556,17 @@
           renderListings();
         }
         showToast('تم الحذف بنجاح');
-      } catch {
-        showToast('تعذر الحذف — تأكد من تسجيل الدخول كمشرف وتشغيل صلاحيات المشرف في Supabase', 'error');
+      } catch (err) {
+        if (err && err.status === 401) {
+          state.isAdmin = false;
+          state.adminToken = null;
+          try { sessionStorage.removeItem('khair_alkarma_admin_token'); } catch {}
+          updateAdminUI();
+          showToast('انتهت جلسة المشرف (مرّت ساعة) — يرجى تسجيل الدخول من جديد ثم الحذف', 'error');
+          openModal('adminLoginModal');
+        } else {
+          showToast('تعذر الحذف — تأكد من تسجيل الدخول كمشرف وتشغيل صلاحيات الحذف في Supabase', 'error');
+        }
       }
     }
 
